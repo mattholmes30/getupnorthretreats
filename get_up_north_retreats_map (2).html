@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Get Up North Retreats Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body { margin:0; padding:0; }
+    #map { position:absolute; top:0; bottom:0; right:300px; left:0; }
+    #sidebar { position:absolute; top:0; bottom:0; right:0; width:300px; background:#fff; overflow:auto; padding:10px; box-shadow:-2px 0 5px rgba(0,0,0,0.2); }
+    .property { cursor:pointer; padding:5px; border-bottom:1px solid #ddd; }
+    .property:hover { background:#f0f0f0; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="sidebar"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Initialize map centered in Itasca County
+    var map = L.map('map').setView([47.6, -93.6], 10);
+
+    // ESRI World Imagery layer
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri'
+    }).addTo(map);
+
+    // Property data
+    var properties = [
+      {name: 'The Turtle Lake Beach House', coords:[47.6452, -93.7434]},
+      {name: 'The Hatch Lake Tiny Home', coords:[47.6552, -93.7477]},
+      {name: 'The Long Lake Dome Home', coords:[47.5898, -93.3791]},
+      {name: 'The Long Lake Wildlands', coords:[47.5811, -93.3773]},
+      {name: 'The Trout Lake Campground', coords:[47.2468, -93.3847]}
+    ];
+
+    var markers = [];
+
+    properties.forEach(function(p){
+      var marker = L.marker(p.coords).addTo(map).bindPopup(p.name);
+      markers.push(marker);
+
+      var sidebarItem = document.createElement('div');
+      sidebarItem.className = 'property';
+      sidebarItem.innerText = p.name;
+      sidebarItem.onclick = function(){
+        map.setView(p.coords, 15);
+        marker.openPopup();
+      };
+      document.getElementById('sidebar').appendChild(sidebarItem);
+    });
+  </script>
+</body>
+</html>
